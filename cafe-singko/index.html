@@ -1,0 +1,1220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Café Singko | Good coffee, zero rush on BF Resort Drive, Las Piñas (demo)</title>
+<meta name="description" content="Café Singko in BF Resort Drive, Las Piñas: espresso drinks, all-day breakfast, pasta and pastries. Full menu, hours and directions. Demo website.">
+<meta name="theme-color" content="#C0532C">
+<meta property="og:title" content="Café Singko (demo website)">
+<meta property="og:description" content="Good coffee and zero rush on BF Resort Drive, Las Piñas. The full menu, hours and directions in one place.">
+<meta property="og:image" content="https://jvfpov-commits.github.io/demos/cafe-singko/photos/web/opt/tray.jpg">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="photos/web/opt/tray.jpg" fetchpriority="high">
+<link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Jost:wght@400;500;600&family=Sacramento&display=swap" rel="stylesheet">
+<style>
+:root{
+  --terra:#C0532C;      /* their cart, menus and cups */
+  --terra-deep:#A4441F; /* terracotta for small text on cream */
+  --cream:#F6EEE0;
+  --cream-2:#EEE2CD;
+  --paper:#FFFFFF;
+  --ink:#2B1B14;        /* espresso, never pure black */
+  --ink-soft:#6B5446;
+  --line:rgba(43,27,20,.14);
+  --sage:#4F7A4B;
+  --script:"Sacramento", "Segoe Script", cursive;
+  --hand:"Caveat Brush", "Comic Sans MS", cursive;
+  --sans:"Jost", "Avenir Next", "Futura", system-ui, sans-serif;
+  --wrap:1240px;
+  --gut:clamp(20px, 5vw, 56px);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --tabs-h:64px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;scroll-padding-top:calc(var(--tabs-h) + 12px)}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans);font-kerning:normal}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3,h4{margin:0;font-weight:inherit}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+.on-terra :focus-visible{outline-color:var(--cream)}
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gut)}
+.hand{font-family:var(--hand);font-weight:400;letter-spacing:.01em;line-height:1;text-transform:uppercase}
+.skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--ink);color:var(--cream);padding:10px 14px;border-radius:8px}
+.skip:focus{top:44px}
+
+/* ---------- demo banner (required) ---------- */
+.demo{background:var(--ink);color:var(--cream);font-size:13px;line-height:1.4;text-align:center;padding:9px var(--gut)}
+.demo b{font-weight:500}
+.demo span{opacity:.72}
+
+/* ---------- grain on big color fields ---------- */
+.grain{position:relative;isolation:isolate}
+.grain::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.32;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .15 0 0 0 0 .05 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:0 24px;border-radius:999px;
+  font:500 16px/1 var(--sans);letter-spacing:.01em;text-decoration:none;border:1.5px solid transparent;
+  transition-property:transform,background-color,color,border-color;transition-duration:.2s;transition-timing-function:ease-out}
+.btn:active{transform:scale(.97)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-cream{background:var(--cream);color:var(--ink)}
+.btn-cream:hover{background:#fff}
+.btn-ghost{border-color:rgba(246,238,224,.6);color:var(--cream)}
+.btn-ghost:hover{background:rgba(246,238,224,.12);border-color:var(--cream)}
+.btn-terra{background:var(--terra);color:#fff}
+.btn-terra:hover{background:var(--terra-deep)}
+.btn-line{border-color:var(--line);color:var(--ink);background:transparent}
+.btn-line:hover{border-color:var(--ink)}
+
+/* ---------- live status ---------- */
+.status{display:inline-flex;align-items:center;gap:10px;font-weight:500}
+.dot{width:10px;height:10px;border-radius:50%;background:currentColor;opacity:.55;flex:none;position:relative}
+[data-state="open"] .dot,[data-state="closing"] .dot{background:#7FD07A;opacity:1}
+.on-light [data-state="open"] .dot,.on-light [data-state="closing"] .dot{background:var(--sage)}
+[data-state="closing"] .dot{background:#F2C14E}
+.on-light [data-state="closing"] .dot{background:#B7791F}
+
+/* ---------- hero ---------- */
+.hero{background:var(--terra);color:var(--cream);overflow:hidden}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px}
+.top nav{display:flex;gap:clamp(16px,3vw,36px)}
+.top nav a{font-weight:500;font-size:15px;text-decoration:none;padding:12px 0;position:relative}
+.top nav a::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.top nav a:hover::after{transform:scaleX(1)}
+.top .btn{min-height:44px;padding:0 20px;font-size:15px}
+.hero-in{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,5vw,72px);align-items:center;padding-block:clamp(8px,3vw,40px) clamp(56px,6vw,84px)}
+.wordmark{--wm:clamp(7.4rem,27vw,14.5rem);position:relative;display:inline-block;line-height:1;color:#fff;margin:0 0 calc(var(--wm)*.4) -.04em;padding-top:calc(var(--wm)*.1)}
+.wm-cafe{position:absolute;z-index:1;left:calc(var(--wm)*.46);top:calc(var(--wm)*.2);font:500 calc(var(--wm)*.105)/1 var(--sans);letter-spacing:.4em}
+.wm-script{display:block;font-family:var(--script);font-size:var(--wm);line-height:1;padding:0 .12em 0 0;-webkit-text-stroke:.012em #fff;letter-spacing:.005em}
+.hero-lede{font-size:clamp(18px,1.7vw,21px);line-height:1.5;max-width:30ch;text-wrap:pretty;color:var(--cream)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero .status{margin-top:26px;font-size:15px;color:var(--cream)}
+.hero-media{position:relative;justify-self:end;width:min(100%,520px)}
+.arch{border-radius:999px 999px 0 0;overflow:hidden;position:relative;background:var(--cream-2)}
+.arch img{width:100%;height:100%;object-fit:cover}
+.hero-arch{aspect-ratio:4/5}
+.hero-arch img{object-position:50% 62%;scale:1.18;transform-origin:62% 56%}
+.badge{position:absolute;left:clamp(-64px,-4vw,-20px);bottom:clamp(28px,6vw,64px);width:clamp(112px,12vw,156px);aspect-ratio:1;border-radius:50%;background:var(--cream);color:var(--terra-deep);
+  box-shadow:0 1px 2px rgba(43,27,20,.12),0 10px 30px -8px rgba(43,27,20,.35)}
+.badge .ring{position:absolute;inset:0;width:100%;height:100%}
+.badge .ring text{font:600 19px var(--sans);letter-spacing:.12em;fill:currentColor}
+.badge .cup{position:absolute;left:50%;top:50%;width:44%;transform:translate(-50%,-52%);color:var(--terra-deep)}
+
+/* mascot (original drawing, inspired by their walking cup) */
+.cup path,.cup circle,.cup ellipse{vector-effect:non-scaling-stroke}
+.cup .leg{transform-box:fill-box;transform-origin:50% 0}
+
+/* ---------- ticker ---------- */
+.ticker{background:var(--cream);color:var(--terra-deep);overflow:hidden;border-bottom:1px solid var(--line)}
+.ticker-track{display:flex;width:max-content}
+.ticker ul{display:flex;align-items:center;flex:none}
+.ticker li{display:flex;align-items:center;gap:26px;padding:20px 13px;font:400 clamp(25px,2.6vw,31px)/1 var(--hand);text-transform:uppercase;white-space:nowrap}
+.ticker li::after{content:"";width:16px;height:16px;flex:none;background:currentColor;opacity:.75;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cg stroke='black' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M10 10V2M10 10l7.6-2.5M10 10l4.7 6.5M10 10l-4.7 6.5M10 10L2.4 7.5'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cg stroke='black' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M10 10V2M10 10l7.6-2.5M10 10l4.7 6.5M10 10l-4.7 6.5M10 10L2.4 7.5'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+
+/* ---------- zero rush ---------- */
+.rush{padding-block:clamp(72px,10vw,140px) clamp(72px,9vw,120px);background:var(--paper)}
+.rush-grid{display:grid;grid-template-columns:repeat(12,1fr);column-gap:clamp(16px,2.4vw,32px);align-items:start}
+.rush-copy{grid-column:1 / span 5;grid-row:1;padding-top:clamp(8px,4vw,56px)}
+.script-line{font-family:var(--script);color:var(--terra);font-size:clamp(4rem,8.4vw,7.6rem);line-height:.82;margin-bottom:clamp(24px,3vw,36px);text-wrap:balance;-webkit-text-stroke:.008em var(--terra)}
+.rush-copy p{max-width:40ch;color:var(--ink);text-wrap:pretty}
+.rush-copy p + p{margin-top:1em}
+.rush-facts{margin-top:clamp(28px,3vw,40px);border-top:1px solid var(--line)}
+.rush-facts li{display:grid;grid-template-columns:7.5rem 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-size:16px}
+.rush-facts dt,.rush-facts .k{color:var(--ink-soft);font-size:14px;padding-top:2px}
+.rush-media{grid-column:7 / -1;grid-row:1;position:relative;padding-bottom:clamp(80px,9vw,140px)}
+.rush-interior{aspect-ratio:4/5}
+.rush-interior img{object-position:40% 50%}
+.rush-latte{position:absolute;left:clamp(-120px,-9vw,-40px);bottom:0;width:44%;border-radius:20px;overflow:hidden;box-shadow:0 0 0 8px var(--paper)}
+.rush-latte img{aspect-ratio:3/4;object-fit:cover;width:100%}
+.cap{font-size:14px;color:var(--ink-soft);margin-top:10px;text-wrap:pretty}
+
+
+/* ---------- menu ---------- */
+.menu{background:var(--cream);padding-block:clamp(72px,9vw,120px) clamp(64px,8vw,110px)}
+.menu-head{display:grid;grid-template-columns:1fr minmax(280px,360px);gap:24px 48px;align-items:end}
+.menu-title{color:var(--terra-deep);font-size:clamp(4rem,9vw,7.2rem)}
+.menu-sub{margin-top:14px;max-width:44ch;color:var(--ink);text-wrap:pretty}
+.vat{display:inline-block;margin-top:10px;font-size:14px;color:var(--ink-soft)}
+.search{position:relative;display:block;width:100%}
+.search input{width:100%;min-height:52px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);padding:0 20px 0 48px;font:400 16px var(--sans);color:var(--ink);
+  transition:border-color .2s ease-out}
+.search input::placeholder{color:#8A7465}
+.search input:focus{outline:none;border-color:var(--terra)}
+.search input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.search svg{position:absolute;left:18px;top:50%;width:18px;height:18px;transform:translateY(-50%);color:var(--ink-soft);pointer-events:none}
+
+.best{margin-top:clamp(36px,5vw,56px);display:grid;grid-template-columns:auto repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.best-label{font:400 30px/1 var(--hand);text-transform:uppercase;color:var(--terra-deep);padding:22px 28px 22px 0;align-self:center;max-width:9ch}
+.best button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:22px 24px;border-left:1px solid var(--line);transition:background-color .2s ease-out}
+.best button:hover{background:rgba(255,255,255,.55)}
+.best button:focus-visible{outline:3px solid var(--ink);outline-offset:-3px;border-radius:0}
+.best .n{font-weight:500;font-size:19px;line-height:1.3}
+.best .m{grid-column:1;font-size:14px;color:var(--ink-soft)}
+.best .p{grid-row:1;grid-column:2;align-self:baseline;font-weight:500;font-variant-numeric:tabular-nums;font-size:19px}
+
+.tabs-bar{position:sticky;top:0;z-index:20;background:var(--cream);margin-top:clamp(28px,4vw,44px);border-bottom:1px solid transparent;transition:border-color .2s, box-shadow .2s}
+.tabs-bar.is-stuck{border-bottom-color:var(--line);box-shadow:0 8px 20px -16px rgba(43,27,20,.45)}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-block:10px;scroll-padding-inline:var(--gut);-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tabs.fade-r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent)}
+.tabs.fade-l{-webkit-mask-image:linear-gradient(90deg,transparent,#000 56px);mask-image:linear-gradient(90deg,transparent,#000 56px)}
+.tabs.fade-l.fade-r{-webkit-mask-image:linear-gradient(90deg,transparent,#000 56px,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,transparent,#000 56px,#000 calc(100% - 56px),transparent)}
+.tab{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 13px;border-radius:999px;text-decoration:none;font-weight:500;font-size:15px;white-space:nowrap;
+  color:var(--ink);border:1.5px solid var(--line);transition-property:background-color,color,border-color;transition-duration:.25s;transition-timing-function:ease-out}
+.tab:hover{border-color:var(--terra)}
+.tab[aria-selected="true"]{background:var(--terra);border-color:var(--terra);color:#fff}
+.tab-new{font-size:11px;font-weight:600;letter-spacing:.04em;padding:3px 7px;border-radius:999px;background:var(--terra);color:#fff;line-height:1}
+.tab[aria-selected="true"] .tab-new{background:var(--cream);color:var(--terra-deep)}
+
+.panels{margin-top:clamp(24px,3vw,40px)}
+.panel:focus{outline:none}
+.panel{display:grid;grid-template-columns:1fr;gap:24px;padding-block:8px 32px;scroll-margin-top:calc(var(--tabs-h) + 8px)}
+.panel + .panel{border-top:1px solid var(--line);padding-top:40px}
+.js .panel + .panel{border-top:0;padding-top:8px}
+.panel.has-media{grid-template-columns:minmax(0,4fr) minmax(0,7fr);column-gap:clamp(32px,6vw,88px);align-items:start}
+.panel-media{margin:0;position:sticky;top:calc(var(--tabs-h) + 24px)}
+.panel-media img{aspect-ratio:4/5;width:100%;object-fit:cover}
+.panel-media figcaption{font-size:14px;color:var(--ink-soft);padding:12px 2px 0;background:var(--cream)}
+.panel-media.arch{background:transparent;overflow:visible;border-radius:0}
+.panel-media.arch img{border-radius:999px 999px 0 0}
+.panel-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin-bottom:12px}
+.panel-head h3{font-size:clamp(2.6rem,4.8vw,3.8rem);color:var(--ink);display:flex;align-items:center;gap:14px}
+.panel-note{color:var(--ink-soft);font-size:15px}
+.panel:not(.has-media) .items:not(.addons){columns:2;column-gap:clamp(40px,6vw,96px)}
+.sub{font-weight:500;font-size:14px;letter-spacing:.02em;color:var(--terra-deep);margin:36px 0 4px}
+.items .it{break-inside:avoid;padding:15px 0;border-bottom:1px solid var(--line)}
+.it-row{display:flex;align-items:baseline;gap:10px}
+.it-name{font-size:18px;font-weight:500;line-height:1.35;text-wrap:balance}
+.lead{flex:1;min-width:16px;border-bottom:1.5px dotted rgba(43,27,20,.28);transform:translateY(-5px)}
+.it-price{font-weight:500;font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.peso{font-weight:400;color:var(--ink-soft);margin-right:1px}
+.it-desc{font-size:15px;color:var(--ink-soft);margin-top:3px;max-width:46ch;text-wrap:pretty}
+.addons{display:flex;flex-wrap:wrap;gap:8px 8px;margin-top:10px}
+.addons .it{padding:0;border:0}
+.addons .it-row{gap:8px;border:1px solid var(--line);border-radius:999px;padding:9px 16px;background:rgba(255,255,255,.5)}
+.addons .it-name{font-size:15px;font-weight:400}
+.addons .it-price{font-size:15px}
+.addons .lead{display:none}
+.tag{display:inline-flex;align-items:center;flex:none;font:600 11.5px/1 var(--sans);letter-spacing:.03em;padding:5px 9px;border-radius:999px;transform:translateY(-2px)}
+.tag-best{background:var(--terra);color:#fff}
+.tag-new{background:var(--ink);color:var(--cream);font-family:var(--sans);text-transform:none;font-size:12px}
+.it.is-best .it-name{color:var(--ink)}
+.it.flash{animation:flash 1.8s var(--ease)}
+@keyframes flash{0%,35%{background:rgba(192,83,44,.16)}100%{background:transparent}}
+.menu-foot{margin-top:clamp(28px,4vw,48px);display:flex;flex-wrap:wrap;gap:8px 28px;font-size:14px;color:var(--ink-soft)}
+.empty{display:none;padding:40px 0;font-size:18px}
+.menu.is-searching .empty.show{display:block}
+.count{font-size:14px;color:var(--ink-soft);min-height:1.4em;margin-top:8px}
+
+/* JS on: one panel at a time (without JS the whole menu shows as one long list) */
+.js .panel{display:none}
+.js .panel.is-active{display:grid}
+.menu.is-searching .panel{display:grid}
+.menu.is-searching .panel.is-empty,.menu.is-searching .group.is-empty,.menu.is-searching .it.is-hidden{display:none}
+.menu.is-searching .panel-media{display:none}
+.menu.is-searching .panel.has-media{grid-template-columns:1fr}
+.menu.is-searching .tab[aria-selected="true"]{background:transparent;color:var(--ink);border-color:var(--line)}
+.menu.is-searching .panel + .panel{border-top:1px solid var(--line);padding-top:32px}
+
+/* ---------- events ---------- */
+.events{background:var(--terra);color:var(--cream);padding-block:clamp(72px,10vw,140px)}
+.events-grid{display:grid;grid-template-columns:5fr 6fr;gap:clamp(32px,7vw,110px);align-items:center}
+.events-photo{aspect-ratio:3/4;max-width:460px}
+.events-photo img{object-position:30% 60%}
+.events h2{font-size:clamp(3.2rem,6.4vw,5.6rem);color:#fff;margin-bottom:28px}
+.events p{max-width:44ch;font-size:clamp(17px,1.5vw,19px);text-wrap:pretty}
+.events p + p{margin-top:1em}
+.events ul{margin-top:30px;border-top:1px solid rgba(246,238,224,.35)}
+.events li{padding:14px 0;border-bottom:1px solid rgba(246,238,224,.35);display:flex;gap:16px;align-items:baseline}
+.events li .k{font-size:14px;opacity:.8;width:6.5rem;flex:none}
+.events .hero-cta{margin-top:34px}
+
+/* ---------- visit ---------- */
+.visit{background:var(--paper);padding-block:clamp(72px,10vw,140px)}
+.visit-grid{display:grid;grid-template-columns:5fr 7fr;gap:clamp(40px,7vw,110px);align-items:start}
+.visit h2{font-size:clamp(3rem,5.4vw,4.4rem);color:var(--terra-deep);margin-bottom:20px}
+.now{font-size:clamp(24px,2.6vw,32px);font-weight:500;line-height:1.25;gap:14px}
+.now .dot{width:12px;height:12px}
+.hours{width:100%;border-collapse:collapse;margin-top:28px;font-variant-numeric:tabular-nums}
+.hours th,.hours td{padding:13px 14px;text-align:left;font-weight:400;border-bottom:1px solid var(--line)}
+.hours td{text-align:right}
+.hours tr.today th,.hours tr.today td{background:var(--cream);font-weight:500}
+.hours tr.today th{border-radius:12px 0 0 12px}
+.hours tr.today td{border-radius:0 12px 12px 0}
+.hours .today-tag{font-size:12px;font-weight:600;color:var(--terra-deep);margin-left:8px}
+.hours .closed td{color:var(--ink-soft)}
+.addr{font-size:clamp(24px,2.6vw,32px);font-weight:500;line-height:1.25}
+.addr-sub{color:var(--ink-soft);margin-top:6px}
+.map{margin-top:28px;border-radius:28px;overflow:hidden;aspect-ratio:16/10;background:var(--cream-2);position:relative}
+.map-fallback{position:absolute;inset:0;display:grid;place-items:center;color:var(--ink-soft);font-size:15px}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:saturate(.75) sepia(.12)}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.contact{margin-top:48px;padding-top:32px;border-top:1px solid var(--line)}
+.visit-chair{margin:48px 0 0;max-width:420px}
+.visit-chair img{border-radius:24px;aspect-ratio:4/5;object-fit:cover;width:100%;object-position:70% 75%}
+.contact h3{font-size:32px;color:var(--ink);margin-bottom:14px}
+
+/* ---------- sign-off ---------- */
+.signoff{background:var(--terra);color:#fff;text-align:center;padding-block:clamp(80px,11vw,150px) 0;overflow:hidden}
+.signoff .wordmark{margin:0 0 calc(var(--wm)*.3)}
+.signoff .wordmark{--wm:clamp(8rem,32vw,19rem)}
+.signoff .tagline{font:400 clamp(30px,3.4vw,44px)/1 var(--hand);text-transform:uppercase;color:var(--cream)}
+.stroll{position:relative;height:120px;margin-top:clamp(32px,5vw,56px);border-top:1.5px dashed rgba(246,238,224,.35)}
+.stroll .cup{position:absolute;bottom:14px;left:50%;width:64px;color:var(--cream);transform:translateX(-50%)}
+
+/* ---------- footer ---------- */
+.foot{background:var(--ink);color:var(--cream);padding-block:56px 48px;font-size:15px}
+.foot-grid{display:grid;grid-template-columns:1.2fr 1fr 1.4fr;gap:32px}
+.foot h3{font:500 13px var(--sans);letter-spacing:.06em;opacity:.65;margin-bottom:12px}
+.foot a{text-decoration-color:rgba(246,238,224,.4);text-underline-offset:3px}
+.foot a:hover{text-decoration-color:currentColor}
+.foot p + p{margin-top:6px}
+.foot .fine{opacity:.72;font-size:13.5px}
+
+/* ---------- mobile action bar ---------- */
+.actionbar{display:none}
+
+/* ---------- motion (CSS only above the fold) ---------- */
+@media (prefers-reduced-motion: no-preference){
+  .rise{animation:rise 1s var(--ease) both;animation-delay:var(--d,0s)}
+  .wm-cafe{animation:rise 1s var(--ease) .15s both}
+  .wm-script{animation:ink 1.9s cubic-bezier(.65,0,.35,1) .25s both}
+  .hero-arch{animation:archUp 1.4s var(--ease) .1s both}
+  .hero-arch img{animation:kenburns 26s ease-in-out 1s infinite alternate}
+  .badge{animation:pop 1s var(--ease) 1.1s both}
+  .badge .ring{animation:spin 40s linear infinite}
+  .cup .leg-a{animation:step 1.1s ease-in-out infinite alternate}
+  .cup .leg-b{animation:step 1.1s ease-in-out infinite alternate-reverse}
+  .cup .bob{animation:bob .55s ease-in-out infinite alternate}
+  .ticker-track{animation:marquee 70s linear infinite}
+  .ticker:hover .ticker-track{animation-play-state:paused}
+  [data-state="open"] .dot::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid currentColor;color:inherit;opacity:0;animation:ping 2.8s ease-out infinite}
+  .hero [data-state="open"] .dot::after{border-color:#7FD07A}
+  .on-light [data-state="open"] .dot::after{border-color:var(--sage)}
+  .stroll .cup{animation:stroll 46s linear infinite}
+  .js .panel.is-active .panel-body{animation:panelIn .5s var(--ease) both}
+  .js .panel.is-active .panel-media{animation:fadeIn .6s ease-out both}
+}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes ink{from{clip-path:inset(-30% 100% -45% -6%)}to{clip-path:inset(-30% -6% -45% -6%)}}
+@keyframes archUp{from{clip-path:inset(100% 0 0 0 round 999px 999px 0 0);transform:translateY(24px)}to{clip-path:inset(0 0 0 0 round 999px 999px 0 0);transform:none}}
+@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.07) translate(-1%,-1%)}}
+@keyframes pop{from{opacity:0;transform:scale(.7) rotate(-20deg)}to{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes step{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-2px)}}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@keyframes ping{0%{opacity:.7;transform:scale(.6)}80%,100%{opacity:0;transform:scale(1.6)}}
+@keyframes stroll{from{left:-80px}to{left:calc(100% + 80px)}}
+@keyframes panelIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* ---------- responsive ---------- */
+@media (max-width: 980px){
+  .hero-in{grid-template-columns:1fr;padding-top:8px}
+  .hero-media{justify-self:stretch;width:100%;max-width:560px;margin-inline:auto}
+  .rush-copy{grid-column:1 / -1;padding-top:0}
+  .rush-media{grid-column:2 / -1;grid-row:2;margin-top:48px}
+  .events-grid,.visit-grid{grid-template-columns:1fr}
+  .events-photo{max-width:none;aspect-ratio:4/5;width:100%}
+  .panel.has-media{grid-template-columns:1fr}
+  .panel-media{position:static}
+  .panel-media img{aspect-ratio:16/10}
+  .panel-media.arch img{border-radius:24px}
+  .best{grid-template-columns:1fr 1fr 1fr}
+  .best-label{grid-column:1 / -1;max-width:none;padding:20px 0 4px}
+  .best button:first-of-type{border-left:0;padding-left:0}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width: 720px){
+  body{font-size:16.5px;padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+  .top .btn{display:none}
+  .top nav{gap:22px}
+  .hero-lede{font-size:18px}
+  .hero-cta .btn{flex:1 1 auto}
+  .badge{left:-8px;bottom:20px;width:112px}
+  .rush-grid{display:block}
+  .rush-media{margin-top:40px;padding-bottom:0}
+  .rush-latte{position:relative;left:auto;bottom:auto;width:58%;margin:-30% 0 0 auto;box-shadow:0 0 0 6px var(--paper)}
+  .visit-chair{max-width:none}
+  .visit-chair img{aspect-ratio:1/1}
+  .menu-head{grid-template-columns:1fr}
+  .search{width:100%}
+  .best{grid-template-columns:1fr}
+  .best button{border-left:0;border-top:1px solid var(--line);padding:16px 0}
+  .best-label{padding:18px 0 14px}
+  .tabs{margin-inline:calc(var(--gut) * -1);padding-inline:var(--gut)}
+  .panel:not(.has-media) .items:not(.addons){columns:1}
+  .it-name{font-size:17px}
+  .events h2{margin-bottom:20px}
+  .events li{flex-direction:column;gap:2px}
+  .hours th,.hours td{padding:12px 10px}
+  .foot-grid{grid-template-columns:1fr}
+  .actionbar{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:40;
+    padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(246,238,224,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+  .actionbar a{display:flex;align-items:center;justify-content:center;gap:7px;min-height:50px;border-radius:999px;text-decoration:none;font-weight:500;font-size:15px;color:var(--ink);border:1.5px solid var(--line);background:var(--paper)}
+  .actionbar a.primary{background:var(--terra);border-color:var(--terra);color:#fff}
+  .actionbar svg{width:18px;height:18px}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .ticker{overflow-x:auto}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#menu">Skip to the menu</a>
+
+<div class="demo" role="note">
+  <b>Demo website made for Cafe Singko by Javier Villavicencio.</b> <span>Not the official site.</span>
+</div>
+
+<!-- ================= HERO ================= -->
+<section class="hero grain on-terra" aria-labelledby="title">
+  <div class="wrap">
+    <header class="top">
+      <nav aria-label="Sections">
+        <a href="#menu">Menu</a>
+        <a href="#events">Events</a>
+        <a href="#visit">Visit</a>
+      </nav>
+      <a class="btn btn-ghost" href="https://ig.me/m/cafesingko">Message us</a>
+    </header>
+  </div>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <h1 class="wordmark" id="title">
+        <span class="sr">Café Singko</span>
+        <span class="wm-cafe" aria-hidden="true">CAFÉ</span>
+        <span class="wm-script" aria-hidden="true">singko</span>
+      </h1>
+      <p class="hero-lede rise" style="--d:.55s">Espresso, all-day breakfast, pasta and pastries. Good coffee and zero rush on BF Resort Drive, Las Piñas.</p>
+      <div class="hero-cta rise" style="--d:.7s">
+        <a class="btn btn-cream" href="#menu">See the menu</a>
+        <a class="btn btn-ghost" href="#visit">Get directions</a>
+      </div>
+      <p class="status rise" style="--d:.85s" data-status aria-live="polite"><span class="dot" aria-hidden="true"></span><span class="status-text">Open every day except Tuesday, from 9 AM</span></p>
+    </div>
+    <div class="hero-media">
+      <div class="arch hero-arch">
+        <img src="photos/web/opt/tray.jpg" width="1125" height="1340" fetchpriority="high" decoding="async"
+             alt="A hand holds a steel tray with two iced drinks in Café Singko cups, a sparkling soda and a creamy iced coffee, against a warm beige wall">
+      </div>
+      <div class="badge" aria-hidden="true">
+        <svg class="ring" viewBox="0 0 200 200">
+          <defs><path id="ringpath" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+          <text><textPath href="#ringpath" textLength="486" lengthAdjust="spacing">SLOW DOWN • TAKE A BITE •</textPath></text>
+        </svg>
+        <svg class="cup" viewBox="0 0 100 132" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <g class="bob">
+    <path d="M35 22.5 38 15h24l3 7.5"/>
+    <path d="M25 30.5c0-4.4 2-8 5.5-8h39c3.5 0 5.5 3.6 5.5 8Z"/>
+    <path d="M28 31 35.5 92a3.6 3.6 0 0 0 3.6 3.2h21.8a3.6 3.6 0 0 0 3.6-3.2L72 31"/>
+    <path d="M31 50.5h38M33.3 72h33.4"/>
+    <circle cx="43.5" cy="58.5" r="2.1" fill="currentColor" stroke="none"/>
+    <circle cx="56.5" cy="58.5" r="2.1" fill="currentColor" stroke="none"/>
+    <path d="M43 63.5q7 5.5 14 0"/>
+    <path d="M70.5 57q9 1.5 13-6.5"/>
+    <circle cx="88" cy="45" r="7.5"/>
+    <circle cx="86" cy="43" r=".9" fill="currentColor" stroke="none"/><circle cx="90.5" cy="46.5" r=".9" fill="currentColor" stroke="none"/><circle cx="86.5" cy="48.5" r=".9" fill="currentColor" stroke="none"/>
+    <path d="M29.5 57q-9 3-11 12.5"/>
+  </g>
+  <g class="leg leg-a"><path d="M44 95v17"/><path d="M44 112.5h7.5a2.5 2.5 0 0 0 0-5"/></g>
+  <g class="leg leg-b"><path d="M56 95v17"/><path d="M56 112.5h7.5a2.5 2.5 0 0 0 0-5"/></g>
+</svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TICKER ================= -->
+<div class="ticker" aria-label="A few things on the menu">
+  <div class="ticker-track">
+    <ul>
+      <li>Spanish Latte</li><li>Singko Salt Cream</li><li>Orange Americano</li><li>Smoked Ham Egg Drop</li>
+      <li>Calamansi Tonic Espresso</li><li>Alaminos Longganisa</li><li>Biscoff Latte</li><li>Portuguese Egg Tart</li>
+      <li>Coconut Coffee Slush</li><li>Croffle Ala Mode</li><li>Ube De Coco</li><li>Dirty Strawberry</li>
+    </ul>
+    <ul aria-hidden="true">
+      <li>Spanish Latte</li><li>Singko Salt Cream</li><li>Orange Americano</li><li>Smoked Ham Egg Drop</li>
+      <li>Calamansi Tonic Espresso</li><li>Alaminos Longganisa</li><li>Biscoff Latte</li><li>Portuguese Egg Tart</li>
+      <li>Coconut Coffee Slush</li><li>Croffle Ala Mode</li><li>Ube De Coco</li><li>Dirty Strawberry</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ================= ZERO RUSH ================= -->
+<section class="rush" aria-labelledby="rush-title">
+  <div class="wrap rush-grid">
+    <div class="rush-copy">
+      <h2 class="script-line" id="rush-title" data-reveal="up">slow down, take a bite.</h2>
+      <p>Your neighborhood spot for good coffee and zero rush. Plug in and get some work done, get lost in a good book, or catch up with friends.</p>
+      <ul class="rush-facts">
+        <li><span class="k">Family-run</span><span>By Angela Agravante and her daughter, Cheska.</span></li>
+        <li><span class="k">Five years</span><span>Celebrated in March 2026 with a “5K for 5 years” fun run.</span></li>
+        <li><span class="k">Inside</span><span>White arches, light wood, long banquettes and one very good leather chair.</span></li>
+      </ul>
+    </div>
+    <div class="rush-media">
+      <div class="px" data-parallax="-24">
+        <figure class="arch rush-interior" data-reveal="arch" style="margin:0">
+          <img src="photos/web/opt/interior.jpg" width="1400" height="1400" loading="lazy" decoding="async"
+               alt="The sunlit café floor: white plaster arches, round light-wood tables, grey armchairs and a long banquette under a planter">
+        </figure>
+      </div>
+      <div class="rush-latte" data-parallax="40">
+        <img src="photos/web/opt/latteart.jpg" width="825" height="1100" loading="lazy" decoding="async"
+             alt="A hot latte with tulip latte art in a small glass on a cream table">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MENU ================= -->
+<section class="menu" id="menu" aria-labelledby="menu-title">
+  <div class="wrap">
+    <div class="menu-head">
+      <div>
+        <h2 class="hand menu-title" id="menu-title" data-reveal="up">The menu</h2>
+        <p class="menu-sub">Everything we pour and plate, in one place. Tap a section, or search for a craving.</p>
+        <span class="vat">All prices inclusive of 12% VAT.</span>
+      </div>
+      <div>
+        <label class="search">
+          <span class="sr">Search the menu</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="q" placeholder="Search: latte, pasta, croffle…" autocomplete="off" enterkeyhint="search">
+        </label>
+        <p class="count" id="count" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="best" aria-label="Best-sellers">
+      <p class="best-label">Start with a best-seller</p>
+      <button type="button" data-jump="espresso" data-item="i-spanish-latte"><span class="n">Spanish Latte</span><span class="m">Espresso, hot or iced</span><span class="p">₱195</span></button>
+      <button type="button" data-jump="espresso" data-item="i-singko-salt-cream"><span class="n">Singko Salt Cream</span><span class="m">Espresso, iced only</span><span class="p">₱225</span></button>
+      <button type="button" data-jump="sandwiches" data-item="i-smoked-ham-egg-drop"><span class="n">Smoked Ham Egg Drop</span><span class="m">Sandwich</span><span class="p">₱195</span></button>
+    </div>
+  </div>
+
+  <div class="tabs-bar" id="tabs-bar">
+    <div class="wrap">
+      <nav class="tabs" id="tabs" aria-label="Menu sections">
+      <a class="tab" href="#m-new" id="t-new" data-tab="new" aria-selected="true">New drinks <span class="tab-new">New</span></a>
+      <a class="tab" href="#m-espresso" id="t-espresso" data-tab="espresso">Espresso</a>
+      <a class="tab" href="#m-blended" id="t-blended" data-tab="blended">Frappé &amp; blended</a>
+      <a class="tab" href="#m-soda" id="t-soda" data-tab="soda">Soda &amp; tea</a>
+      <a class="tab" href="#m-breakfast" id="t-breakfast" data-tab="breakfast">All-day breakfast</a>
+      <a class="tab" href="#m-sandwiches" id="t-sandwiches" data-tab="sandwiches">Sandwiches</a>
+      <a class="tab" href="#m-pasta" id="t-pasta" data-tab="pasta">Pasta &amp; rice</a>
+      <a class="tab" href="#m-appetizers" id="t-appetizers" data-tab="appetizers">Appetizers</a>
+      <a class="tab" href="#m-pastry" id="t-pastry" data-tab="pastry">Pastry &amp; cookies</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="wrap panels" id="panels">
+    <p class="empty" id="empty"></p>
+  <section class="panel" id="m-new" aria-labelledby="h-new" data-panel="new">
+    <div class="panel-body">
+      <header class="panel-head">
+        <h3 class="hand" id="h-new">New drinks <span class="tag tag-new">New</span></h3>
+        <p class="panel-note">Just added to the menu.</p>
+      </header>
+      <div class="group">
+      <ul class="items">
+        <li class="it" data-q="orange americano  new drinks">
+          <div class="it-row"><span class="it-name">Orange Americano</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>195</span></div>
+        </li>
+        <li class="it" data-q="calamansi tonic espresso  new drinks">
+          <div class="it-row"><span class="it-name">Calamansi Tonic Espresso</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>195</span></div>
+        </li>
+        <li class="it" data-q="biscoff latte  new drinks">
+          <div class="it-row"><span class="it-name">Biscoff Latte</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>195</span></div>
+        </li>
+        <li class="it" data-q="coconut coffee slush  new drinks">
+          <div class="it-row"><span class="it-name">Coconut Coffee Slush</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>235</span></div>
+        </li>
+        <li class="it" data-q="strawberry latte  new drinks">
+          <div class="it-row"><span class="it-name">Strawberry Latte</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>195</span></div>
+        </li>
+        <li class="it" data-q="dirty strawberry  new drinks">
+          <div class="it-row"><span class="it-name">Dirty Strawberry</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>205</span></div>
+        </li>
+      </ul>
+      </div>
+    </div>
+  </section>
+  <section class="panel has-media" id="m-espresso" aria-labelledby="h-espresso" data-panel="espresso">
+    <figure class="panel-media arch">
+      <img src="photos/web/opt/layered.jpg" width="825" height="1100" alt="An iced latte in a Café Singko cup, espresso settling at the bottom" loading="lazy" decoding="async">
+      <figcaption>Iced latte, poured slow.</figcaption>
+    </figure>
+    <div class="panel-body">
+      <header class="panel-head">
+        <h3 class="hand" id="h-espresso">Espresso</h3>
+        <p class="panel-note">Hot or iced.</p>
+      </header>
+      <div class="group">
+      <ul class="items">
+        <li class="it" data-q="espresso hot only espresso">
+          <div class="it-row"><span class="it-name">Espresso</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>115</span></div>
+          <p class="it-desc">Hot only</p>
+        </li>
+        <li class="it" data-q="americano  espresso">
+          <div class="it-row"><span class="it-name">Americano</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>145</span></div>
+        </li>
+        <li class="it" data-q="latte  espresso">
+          <div class="it-row"><span class="it-name">Latte</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>165</span></div>
+        </li>
+        <li class="it" data-q="mocha  espresso">
+          <div class="it-row"><span class="it-name">Mocha</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>195</span></div>
+        </li>
+        <li class="it" data-q="white mocha  espresso">
+          <div class="it-row"><span class="it-name">White Mocha</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>195</span></div>
+        </li>
+        <li class="it" data-q="caramel macchiato  espresso">
+          <div class="it-row"><span class="it-name">Caramel Macchiato</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>195</span></div>
+        </li>
+        <li class="it is-best" id="i-spanish-latte" data-q="spanish latte  espresso">
+          <div class="it-row"><span class="it-name">Spanish Latte</span><span class="tag tag-best">Best-seller</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>195</span></div>
+        </li>
+        <li class="it is-best" id="i-singko-salt-cream" data-q="singko salt cream iced only espresso">
+          <div class="it-row"><span class="it-name">Singko Salt Cream</span><span class="tag tag-best">Best-seller</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>225</span></div>
+          <p class="it-desc">Iced only</p>
+        </li>
+        <li class="it" data-q="chocolate pistachio  espresso">
+          <div class="it-row"><span class="it-name">Chocolate Pistachio</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>225</span></div>
+        </li>
+        <li class="it" data-q="honey oat  espresso">
+          <div class="it-row"><span class="it-name">Honey Oat</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>225</span></div>
+        </li>
+        <li class="it" data-q="bellagio chocolate  espresso">
+          <div class="it-row"><span class="it-name">Bellagio Chocolate</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>195</span></div>
+        </li>
+        <li class="it" data-q="affogato  espresso">
+          <div class="it-row"><span class="it-name">Affogato</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>205</span></div>
+        </li>
+      </ul>
+      </div>
+      <div class="group">
+      <h4 class="sub">Add to any drink</h4>
+      <ul class="items addons">
+        <li class="it" data-q="vanilla, caramel or hazelnut syrup  espresso">
+          <div class="it-row"><span class="it-name">Vanilla, caramel or hazelnut syrup</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>65</span></div>
+        </li>
+        <li class="it" data-q="espresso shot  espresso">
+          <div class="it-row"><span class="it-name">Espresso shot</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>65</span></div>
+        </li>
+        <li class="it" data-q="vanilla ice cream  espresso">
+          <div class="it-row"><span class="it-name">Vanilla ice cream</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>65</span></div>
+        </li>
+        <li class="it" data-q="oat milk  espresso">
+          <div class="it-row"><span class="it-name">Oat milk</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>65</span></div>
+        </li>
+      </ul>
+      </div>
+    </div>
+  </section>
+  <section class="panel" id="m-blended" aria-labelledby="h-blended" data-panel="blended">
+    <div class="panel-body">
+      <header class="panel-head">
+        <h3 class="hand" id="h-blended">Frappé &amp; blended</h3>
+        <p class="panel-note">All 16 oz.</p>
+      </header>
+      <div class="group">
+      <h4 class="sub">Frappuccino</h4>
+      <ul class="items">
+        <li class="it" data-q="mocha  frappé &amp; blended">
+          <div class="it-row"><span class="it-name">Mocha</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>195</span></div>
+        </li>
+        <li class="it" data-q="white mocha  frappé &amp; blended">
+          <div class="it-row"><span class="it-name">White Mocha</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>195</span></div>
+        </li>
+        <li class="it" data-q="salted caramel  frappé &amp; blended">
+          <div class="it-row"><span class="it-name">Salted Caramel</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>195</span></div>
+        </li>
+        <li class="it" data-q="tiramisu espresso  frappé &amp; blended">
+          <div class="it-row"><span class="it-name">Tiramisu Espresso</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>235</span></div>
+        </li>
+        <li class="it" data-q="biscoff  frappé &amp; blended">
+          <div class="it-row"><span class="it-name">Biscoff</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>235</span></div>
+        </li>
+      </ul>
+      </div>
+      <div class="group">
+      <h4 class="sub">Non-coffee blended</h4>
+      <ul class="items">
+        <li class="it" data-q="double chocolate  frappé &amp; blended">
+          <div class="it-row"><span class="it-name">Double Chocolate</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>195</span></div>
+        </li>
+        <li class="it" data-q="cookies &amp; cream  frappé &amp; blended">
+          <div class="it-row"><span class="it-name">Cookies &amp; Cream</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>195</span></div>
+        </li>
+        <li class="it" data-q="ube de coco  frappé &amp; blended">
+          <div class="it-row"><span class="it-name">Ube De Coco</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>195</span></div>
+        </li>
+      </ul>
+      </div>
+    </div>
+  </section>
+  <section class="panel" id="m-soda" aria-labelledby="h-soda" data-panel="soda">
+    <div class="panel-body">
+      <header class="panel-head">
+        <h3 class="hand" id="h-soda">Soda &amp; tea</h3>
+        <p class="panel-note">Served iced, except the hot tea.</p>
+      </header>
+      <div class="group">
+      <ul class="items">
+        <li class="it" data-q="purple berry  soda &amp; tea">
+          <div class="it-row"><span class="it-name">Purple Berry</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>185</span></div>
+        </li>
+        <li class="it" data-q="european strawberry  soda &amp; tea">
+          <div class="it-row"><span class="it-name">European Strawberry</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>185</span></div>
+        </li>
+        <li class="it" data-q="tropical passionfruit  soda &amp; tea">
+          <div class="it-row"><span class="it-name">Tropical Passionfruit</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>185</span></div>
+        </li>
+        <li class="it" data-q="iced hibiscus tea  soda &amp; tea">
+          <div class="it-row"><span class="it-name">Iced Hibiscus Tea</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>185</span></div>
+        </li>
+        <li class="it" data-q="ruby grapefruit tea  soda &amp; tea">
+          <div class="it-row"><span class="it-name">Ruby Grapefruit Tea</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>185</span></div>
+        </li>
+        <li class="it" data-q="cranberry kiwi tea  soda &amp; tea">
+          <div class="it-row"><span class="it-name">Cranberry Kiwi Tea</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>185</span></div>
+        </li>
+        <li class="it" data-q="hot tea hot soda &amp; tea">
+          <div class="it-row"><span class="it-name">Hot Tea</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>155</span></div>
+          <p class="it-desc">Hot</p>
+        </li>
+      </ul>
+      </div>
+    </div>
+  </section>
+  <section class="panel has-media" id="m-breakfast" aria-labelledby="h-breakfast" data-panel="breakfast">
+    <figure class="panel-media arch">
+      <img src="photos/web/opt/breakfast.jpg" width="768" height="768" alt="Fried boneless bangus with garlic rice and a fried egg, an egg drop sandwich in a Slow Down box, and an iced coffee" loading="lazy" decoding="async">
+      <figcaption>Breakfast, whenever you get here.</figcaption>
+    </figure>
+    <div class="panel-body">
+      <header class="panel-head">
+        <h3 class="hand" id="h-breakfast">All-day breakfast</h3>
+        <p class="panel-note">Served all day, every day we&#x27;re open.</p>
+      </header>
+      <div class="group">
+      <ul class="items">
+        <li class="it" data-q="spam musubi bowl  all-day breakfast">
+          <div class="it-row"><span class="it-name">Spam Musubi Bowl</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>295</span></div>
+        </li>
+        <li class="it" data-q="longganisa alaminos longganisa, fried rice, homemade atsara, vinegar sauce all-day breakfast">
+          <div class="it-row"><span class="it-name">Longganisa</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>345</span></div>
+          <p class="it-desc">Alaminos longganisa, fried rice, homemade atsara, vinegar sauce</p>
+        </li>
+        <li class="it" data-q="beef tapa  all-day breakfast">
+          <div class="it-row"><span class="it-name">Beef Tapa</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>345</span></div>
+        </li>
+        <li class="it" data-q="boneless bangus  all-day breakfast">
+          <div class="it-row"><span class="it-name">Boneless Bangus</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>365</span></div>
+        </li>
+        <li class="it" data-q="big breakfast italian garlic sausage, croffle, egg, hashbrown all-day breakfast">
+          <div class="it-row"><span class="it-name">Big Breakfast</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>365</span></div>
+          <p class="it-desc">Italian garlic sausage, croffle, egg, hashbrown</p>
+        </li>
+      </ul>
+      </div>
+    </div>
+  </section>
+  <section class="panel" id="m-sandwiches" aria-labelledby="h-sandwiches" data-panel="sandwiches">
+    <div class="panel-body">
+      <header class="panel-head">
+        <h3 class="hand" id="h-sandwiches">Sandwiches &amp; burgers</h3>
+      </header>
+      <div class="group">
+      <ul class="items">
+        <li class="it is-best" id="i-smoked-ham-egg-drop" data-q="smoked ham egg drop smoked ham, egg, cheese, and our secret sauce sandwiches">
+          <div class="it-row"><span class="it-name">Smoked Ham Egg Drop</span><span class="tag tag-best">Best-seller</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>195</span></div>
+          <p class="it-desc">Smoked ham, egg, cheese, and our secret sauce</p>
+        </li>
+        <li class="it" data-q="honey bbq chicken egg drop  sandwiches">
+          <div class="it-row"><span class="it-name">Honey BBQ Chicken Egg Drop</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>205</span></div>
+        </li>
+        <li class="it" data-q="grilled cheese add caramelized onions for ₱35 sandwiches">
+          <div class="it-row"><span class="it-name">Grilled Cheese</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>195</span></div>
+          <p class="it-desc">Add caramelized onions for ₱35</p>
+        </li>
+        <li class="it" data-q="tuna melt  sandwiches">
+          <div class="it-row"><span class="it-name">Tuna Melt</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>205</span></div>
+        </li>
+        <li class="it" data-q="crispy chicken burger  sandwiches">
+          <div class="it-row"><span class="it-name">Crispy Chicken Burger</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>285</span></div>
+        </li>
+        <li class="it" data-q="4″ smashed burger  sandwiches">
+          <div class="it-row"><span class="it-name">4″ Smashed Burger</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>295</span></div>
+        </li>
+      </ul>
+      </div>
+    </div>
+  </section>
+  <section class="panel has-media" id="m-pasta" aria-labelledby="h-pasta" data-panel="pasta">
+    <figure class="panel-media arch">
+      <img src="photos/web/opt/pasta.jpg" width="825" height="1100" alt="A bowl of creamy pasta with two golden toasted rolls on the side" loading="lazy" decoding="async">
+      <figcaption>Something creamy from the kitchen.</figcaption>
+    </figure>
+    <div class="panel-body">
+      <header class="panel-head">
+        <h3 class="hand" id="h-pasta">Pasta &amp; rice meals</h3>
+      </header>
+      <div class="group">
+      <ul class="items">
+        <li class="it" data-q="tomato &amp; herb pasta  pasta &amp; rice">
+          <div class="it-row"><span class="it-name">Tomato &amp; Herb Pasta</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>315</span></div>
+        </li>
+        <li class="it" data-q="asian shrimp pasta  pasta &amp; rice">
+          <div class="it-row"><span class="it-name">Asian Shrimp Pasta</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>335</span></div>
+        </li>
+        <li class="it" data-q="creamy mushroom linguine  pasta &amp; rice">
+          <div class="it-row"><span class="it-name">Creamy Mushroom Linguine</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>335</span></div>
+        </li>
+        <li class="it" data-q="creamy spinach shrimp  pasta &amp; rice">
+          <div class="it-row"><span class="it-name">Creamy Spinach Shrimp</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>365</span></div>
+        </li>
+        <li class="it" data-q="tuna pesto pasta  pasta &amp; rice">
+          <div class="it-row"><span class="it-name">Tuna Pesto Pasta</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>345</span></div>
+        </li>
+        <li class="it" data-q="pesto pasta with pan-grilled chicken  pasta &amp; rice">
+          <div class="it-row"><span class="it-name">Pesto Pasta with Pan-grilled Chicken</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>365</span></div>
+        </li>
+        <li class="it" data-q="spicy garlic shrimp rice  pasta &amp; rice">
+          <div class="it-row"><span class="it-name">Spicy Garlic Shrimp Rice</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>345</span></div>
+        </li>
+        <li class="it" data-q="grilled chicken with herb rice  pasta &amp; rice">
+          <div class="it-row"><span class="it-name">Grilled Chicken with Herb Rice</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>345</span></div>
+        </li>
+        <li class="it" data-q="burger steak with french onion gravy  pasta &amp; rice">
+          <div class="it-row"><span class="it-name">Burger Steak with French Onion Gravy</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>385</span></div>
+        </li>
+      </ul>
+      </div>
+      <div class="group">
+      <h4 class="sub">Add-ons</h4>
+      <ul class="items addons">
+        <li class="it" data-q="truffle aioli dip  pasta &amp; rice">
+          <div class="it-row"><span class="it-name">Truffle aioli dip</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>25</span></div>
+        </li>
+        <li class="it" data-q="garlic ranch dip  pasta &amp; rice">
+          <div class="it-row"><span class="it-name">Garlic ranch dip</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>25</span></div>
+        </li>
+        <li class="it" data-q="egg  pasta &amp; rice">
+          <div class="it-row"><span class="it-name">Egg</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>35</span></div>
+        </li>
+        <li class="it" data-q="plain rice  pasta &amp; rice">
+          <div class="it-row"><span class="it-name">Plain rice</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>35</span></div>
+        </li>
+        <li class="it" data-q="fried rice  pasta &amp; rice">
+          <div class="it-row"><span class="it-name">Fried rice</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>45</span></div>
+        </li>
+      </ul>
+      </div>
+    </div>
+  </section>
+  <section class="panel has-media" id="m-appetizers" aria-labelledby="h-appetizers" data-panel="appetizers">
+    <figure class="panel-media arch">
+      <img src="photos/web/opt/wings.jpg" width="825" height="1100" alt="Fried chicken wings piled on lettuce with a crumbly topping and a creamy dip" loading="lazy" decoding="async">
+      <figcaption>Wings, with a dip on the side.</figcaption>
+    </figure>
+    <div class="panel-body">
+      <header class="panel-head">
+        <h3 class="hand" id="h-appetizers">Appetizers</h3>
+        <p class="panel-note">Good for sharing (or not).</p>
+      </header>
+      <div class="group">
+      <ul class="items">
+        <li class="it" data-q="skin on fries seasoned steak-cut fries with our signature truffle aioli dip appetizers">
+          <div class="it-row"><span class="it-name">Skin On Fries</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>215</span></div>
+          <p class="it-desc">Seasoned steak-cut fries with our signature truffle aioli dip</p>
+        </li>
+        <li class="it" data-q="cheese quesadilla  appetizers">
+          <div class="it-row"><span class="it-name">Cheese Quesadilla</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>215</span></div>
+        </li>
+        <li class="it" data-q="cheesy beef quesadilla  appetizers">
+          <div class="it-row"><span class="it-name">Cheesy Beef Quesadilla</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>285</span></div>
+        </li>
+        <li class="it" data-q="umami wedges  appetizers">
+          <div class="it-row"><span class="it-name">Umami Wedges</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>215</span></div>
+        </li>
+        <li class="it" data-q="japanese gyoza 5 pieces appetizers">
+          <div class="it-row"><span class="it-name">Japanese Gyoza</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>195</span></div>
+          <p class="it-desc">5 pieces</p>
+        </li>
+        <li class="it" data-q="salted egg chicken poppers  appetizers">
+          <div class="it-row"><span class="it-name">Salted Egg Chicken Poppers</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>245</span></div>
+        </li>
+        <li class="it" data-q="vietnamese fried spring rolls  appetizers">
+          <div class="it-row"><span class="it-name">Vietnamese Fried Spring Rolls</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>275</span></div>
+        </li>
+        <li class="it" data-q="chicken wings garlic parmesan, spicy honey butter or ny buffalo appetizers">
+          <div class="it-row"><span class="it-name">Chicken Wings</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>275</span></div>
+          <p class="it-desc">Garlic Parmesan, Spicy Honey Butter or NY Buffalo</p>
+        </li>
+        <li class="it" data-q="2-piece sausage  appetizers">
+          <div class="it-row"><span class="it-name">2-piece Sausage</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>295</span></div>
+        </li>
+        <li class="it" data-q="chicken poppers with fries cheese, bbq or sour cream appetizers">
+          <div class="it-row"><span class="it-name">Chicken Poppers with Fries</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>295</span></div>
+          <p class="it-desc">Cheese, BBQ or Sour Cream</p>
+        </li>
+      </ul>
+      </div>
+    </div>
+  </section>
+  <section class="panel has-media" id="m-pastry" aria-labelledby="h-pastry" data-panel="pastry">
+    <figure class="panel-media arch">
+      <img src="photos/web/opt/brownie.jpg" width="825" height="1100" alt="A fudgy brownie topped with a scoop of vanilla ice cream, chocolate drizzle and crushed pistachio" loading="lazy" decoding="async">
+      <figcaption>Brownie, à la mode.</figcaption>
+    </figure>
+    <div class="panel-body">
+      <header class="panel-head">
+        <h3 class="hand" id="h-pastry">Pastry &amp; cookies</h3>
+      </header>
+      <div class="group">
+      <ul class="items">
+        <li class="it" data-q="portuguese egg tart  pastry &amp; cookies">
+          <div class="it-row"><span class="it-name">Portuguese Egg Tart</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>65</span></div>
+        </li>
+        <li class="it" data-q="chocolate almond brownie  pastry &amp; cookies">
+          <div class="it-row"><span class="it-name">Chocolate Almond Brownie</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>115</span></div>
+        </li>
+      </ul>
+      </div>
+      <div class="group">
+      <h4 class="sub">Croissants &amp; croffle</h4>
+      <ul class="items">
+        <li class="it" data-q="croffle salted caramel or chocolate pistachio pastry &amp; cookies">
+          <div class="it-row"><span class="it-name">Croffle</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>155</span></div>
+          <p class="it-desc">Salted Caramel or Chocolate Pistachio</p>
+        </li>
+        <li class="it" data-q="croffle ala mode  pastry &amp; cookies">
+          <div class="it-row"><span class="it-name">Croffle Ala Mode</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>225</span></div>
+        </li>
+        <li class="it" data-q="butter croissant  pastry &amp; cookies">
+          <div class="it-row"><span class="it-name">Butter Croissant</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>145</span></div>
+        </li>
+        <li class="it" data-q="pain au chocolat  pastry &amp; cookies">
+          <div class="it-row"><span class="it-name">Pain Au Chocolat</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>165</span></div>
+        </li>
+        <li class="it" data-q="almond chocolate  pastry &amp; cookies">
+          <div class="it-row"><span class="it-name">Almond Chocolate</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>175</span></div>
+        </li>
+        <li class="it" data-q="cranberry cream  pastry &amp; cookies">
+          <div class="it-row"><span class="it-name">Cranberry Cream</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>175</span></div>
+        </li>
+        <li class="it" data-q="cocoa hazelnut  pastry &amp; cookies">
+          <div class="it-row"><span class="it-name">Cocoa Hazelnut</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>195</span></div>
+        </li>
+      </ul>
+      </div>
+      <div class="group">
+      <h4 class="sub">Cookies &amp; brownie, by Twenty Four Bakeshop</h4>
+      <ul class="items">
+        <li class="it" data-q="chocolate chip  pastry &amp; cookies">
+          <div class="it-row"><span class="it-name">Chocolate Chip</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>155</span></div>
+        </li>
+        <li class="it" data-q="campfire s’mores  pastry &amp; cookies">
+          <div class="it-row"><span class="it-name">Campfire S’mores</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>155</span></div>
+        </li>
+        <li class="it" data-q="triple chocolate  pastry &amp; cookies">
+          <div class="it-row"><span class="it-name">Triple Chocolate</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>170</span></div>
+        </li>
+        <li class="it" data-q="chocolate walnut  pastry &amp; cookies">
+          <div class="it-row"><span class="it-name">Chocolate Walnut</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>190</span></div>
+        </li>
+        <li class="it" data-q="white chocolate macadamia  pastry &amp; cookies">
+          <div class="it-row"><span class="it-name">White Chocolate Macadamia</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>190</span></div>
+        </li>
+        <li class="it" data-q="cookie butter blondie  pastry &amp; cookies">
+          <div class="it-row"><span class="it-name">Cookie Butter Blondie</span><span class="lead" aria-hidden="true"></span><span class="it-price"><span class="peso">₱</span>240</span></div>
+        </li>
+      </ul>
+      </div>
+    </div>
+  </section>
+    <div class="menu-foot">
+      <span>All prices inclusive of 12% VAT.</span>
+      <span>Cookies and brownies by Twenty Four Bakeshop.</span>
+      <span>Menu as of November 2026; message us to check what’s on today.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EVENTS ================= -->
+<section class="events grain on-terra" id="events" aria-labelledby="events-title">
+  <div class="wrap events-grid">
+    <div class="px" data-parallax="-20">
+      <figure class="arch events-photo" data-reveal="arch" style="margin:0">
+        <img src="photos/web/opt/cart.jpg" width="825" height="1100" loading="lazy" decoding="async"
+             alt="The terracotta Café Singko coffee cart at an outdoor pop-up, with two grinders, an espresso machine and a Spiked Sodas sign">
+      </figure>
+    </div>
+    <div>
+      <h2 class="hand" id="events-title" data-reveal="up">Coffee cart &amp; events</h2>
+      <p>The bar travels. Our terracotta cart brings Café Singko coffee to weddings and pop-ups, grinders, espresso machine and all.</p>
+      <ul>
+        <li><span class="k">Weddings</span><span>A coffee bar for your guests.</span></li>
+        <li><span class="k">Pop-ups</span><span>Ateneo’s Red Brick Road, The Flair Mega Pop-Up in Rockwell.</span></li>
+      </ul>
+      <p style="margin-top:28px">For bookings, send us a DM.</p>
+      <div class="hero-cta">
+        <a class="btn btn-cream" href="https://ig.me/m/cafesingko">Message us to book</a>
+        <a class="btn btn-ghost" href="https://www.facebook.com/104857788642404">Facebook page</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VISIT ================= -->
+<section class="visit on-light" id="visit" aria-labelledby="visit-title">
+  <div class="wrap visit-grid">
+    <div>
+      <h2 class="hand" id="visit-title" data-reveal="up">Hours</h2>
+      <p class="status now" data-status aria-live="polite"><span class="dot" aria-hidden="true"></span><span class="status-text">Open every day except Tuesday</span></p>
+      <table class="hours" aria-label="Opening hours">
+        <tbody>
+          <tr data-day="1"><th scope="row">Monday</th><td>9 AM – 9 PM</td></tr>
+          <tr data-day="2" class="closed"><th scope="row">Tuesday</th><td>Closed</td></tr>
+          <tr data-day="3"><th scope="row">Wednesday</th><td>9 AM – 9 PM</td></tr>
+          <tr data-day="4"><th scope="row">Thursday</th><td>9 AM – 9 PM</td></tr>
+          <tr data-day="5"><th scope="row">Friday</th><td>9 AM – 10 PM</td></tr>
+          <tr data-day="6"><th scope="row">Saturday</th><td>9 AM – 10 PM</td></tr>
+          <tr data-day="0"><th scope="row">Sunday</th><td>9 AM – 10 PM</td></tr>
+        </tbody>
+      </table>
+      <figure class="visit-chair">
+        <img src="photos/web/opt/chair.jpg" width="825" height="1100" loading="lazy" decoding="async"
+             alt="A cognac leather lounge chair in front of light-wood shelves with a record player and framed prints">
+        <figcaption class="cap">A corner for getting lost in a good book.</figcaption>
+      </figure>
+    </div>
+    <div>
+      <h2 class="hand" data-reveal="up">Find us</h2>
+      <p class="addr">BF Resort Drive, Las Piñas</p>
+      <div class="map">
+        <p class="map-fallback">BF Resort Drive, Las Piñas</p>
+        <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map showing Café Singko on BF Resort Drive, Las Piñas"
+          src="https://www.google.com/maps?q=Cafe%20Singko%2C%20BF%20Resort%20Drive%2C%20Las%20Pi%C3%B1as&amp;output=embed"></iframe>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-terra" href="https://waze.com/ul/hwdw41jpsn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 21 3l-8 18-2-8-8-2Z"/></svg>
+          Open in Waze</a>
+        <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&amp;query=Cafe%20Singko%20BF%20Resort%20Drive%20Las%20Pi%C3%B1as">Open in Google Maps</a>
+      </div>
+      <div class="contact">
+        <h3 class="hand">Say hi</h3>
+        <p style="color:var(--ink-soft);max-width:36ch">Questions or event bookings? Send us a message on Instagram or Facebook.</p>
+        <div class="btn-row">
+          <a class="btn btn-terra" href="https://ig.me/m/cafesingko">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            Message on Instagram</a>
+          <a class="btn btn-line" href="https://www.facebook.com/104857788642404">Facebook</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SIGN-OFF ================= -->
+<section class="signoff grain on-terra" aria-label="Café Singko">
+  <div class="wrap">
+    <p class="wordmark" aria-hidden="true">
+      <span class="wm-cafe">CAFÉ</span>
+      <span class="wm-script">singko</span>
+    </p>
+    <p class="tagline">Slow down, take a bite.</p>
+  </div>
+  <div class="stroll" aria-hidden="true"><svg class="cup" viewBox="0 0 100 132" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <g class="bob">
+    <path d="M35 22.5 38 15h24l3 7.5"/>
+    <path d="M25 30.5c0-4.4 2-8 5.5-8h39c3.5 0 5.5 3.6 5.5 8Z"/>
+    <path d="M28 31 35.5 92a3.6 3.6 0 0 0 3.6 3.2h21.8a3.6 3.6 0 0 0 3.6-3.2L72 31"/>
+    <path d="M31 50.5h38M33.3 72h33.4"/>
+    <circle cx="43.5" cy="58.5" r="2.1" fill="currentColor" stroke="none"/>
+    <circle cx="56.5" cy="58.5" r="2.1" fill="currentColor" stroke="none"/>
+    <path d="M43 63.5q7 5.5 14 0"/>
+    <path d="M70.5 57q9 1.5 13-6.5"/>
+    <circle cx="88" cy="45" r="7.5"/>
+    <circle cx="86" cy="43" r=".9" fill="currentColor" stroke="none"/><circle cx="90.5" cy="46.5" r=".9" fill="currentColor" stroke="none"/><circle cx="86.5" cy="48.5" r=".9" fill="currentColor" stroke="none"/>
+    <path d="M29.5 57q-9 3-11 12.5"/>
+  </g>
+  <g class="leg leg-a"><path d="M44 95v17"/><path d="M44 112.5h7.5a2.5 2.5 0 0 0 0-5"/></g>
+  <g class="leg leg-b"><path d="M56 95v17"/><path d="M56 112.5h7.5a2.5 2.5 0 0 0 0-5"/></g>
+</svg></div>
+</section>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <h3>Café Singko</h3>
+      <p>BF Resort Drive, Las Piñas</p>
+      <p>Mon, Wed, Thu 9 AM – 9 PM</p>
+      <p>Fri to Sun 9 AM – 10 PM, closed Tuesdays</p>
+    </div>
+    <div>
+      <h3>Follow</h3>
+      <p><a href="https://www.instagram.com/cafesingko/">Instagram @cafesingko</a></p>
+      <p><a href="https://www.facebook.com/104857788642404">Facebook</a></p>
+      <p><a href="https://waze.com/ul/hwdw41jpsn">Waze</a></p>
+    </div>
+    <div class="fine">
+      <h3>About this page</h3>
+      <p>Photos: Cafe Singko’s Instagram. Cookies and brownies by Twenty Four Bakeshop.</p>
+      <p>Demo website made for Cafe Singko by Javier Villavicencio. Not the official site; menu and hours taken from Cafe Singko’s own pages.</p>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Quick actions">
+  <a href="#menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h9"/></svg>Menu</a>
+  <a href="https://waze.com/ul/hwdw41jpsn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 21 3l-8 18-2-8-8-2Z"/></svg>Directions</a>
+  <a class="primary" href="https://ig.me/m/cafesingko"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 18.5V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H8l-4 3.5Z"/></svg>Message us</a>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/motion@11.11.17/dist/motion.js" defer></script>
+<script>
+(function(){
+  var d=document, root=d.documentElement;
+  root.classList.add('js');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- live hours, Asia/Manila ---------- */
+  var HOURS={0:[9,22],1:[9,21],2:null,3:[9,21],4:[9,21],5:[9,22],6:[9,22]};
+  var DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  function fmt(h){return (h%12||12)+(h<12?' AM':' PM')}
+  function manila(){
+    var parts=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Manila',weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date());
+    var o={};parts.forEach(function(p){o[p.type]=p.value});
+    return {day:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(o.weekday),min:(+o.hour%24)*60+(+o.minute)};
+  }
+  function nextOpen(day){
+    for(var i=1;i<=7;i++){var dd=(day+i)%7;if(HOURS[dd])return (i===1?'tomorrow':DAYS[dd])+' at '+fmt(HOURS[dd][0]);}
+  }
+  function status(){
+    var n=manila(),h=HOURS[n.day],state,text;
+    if(!h){state='closed';text='Closed today ('+DAYS[n.day]+'). Back '+nextOpen(n.day).replace(/^tomorrow/,'tomorrow');}
+    else if(n.min<h[0]*60){state='closed';text='Opens today at '+fmt(h[0]);}
+    else if(n.min>=h[1]*60){state='closed';text='Closed now. Opens '+nextOpen(n.day);}
+    else if(h[1]*60-n.min<=45){state='closing';text='Open, closing soon at '+fmt(h[1]);}
+    else {state='open';text='Open now, until '+fmt(h[1]);}
+    d.querySelectorAll('[data-status]').forEach(function(el){el.dataset.state=state;el.querySelector('.status-text').textContent=text;});
+    d.querySelectorAll('.hours tr').forEach(function(tr){
+      var today=+tr.dataset.day===n.day;tr.classList.toggle('today',today);
+      var th=tr.querySelector('th'),tag=th.querySelector('.today-tag');
+      if(today&&!tag){tag=d.createElement('span');tag.className='today-tag';tag.textContent='Today';th.appendChild(tag);}
+      if(!today&&tag)tag.remove();
+    });
+  }
+  try{status();setInterval(status,60000);}catch(e){}
+
+  /* ---------- menu: tabs, search, best-seller jumps ---------- */
+  var menu=d.getElementById('menu'),tabs=[].slice.call(d.querySelectorAll('.tab')),panels=[].slice.call(d.querySelectorAll('.panel')),
+      bar=d.getElementById('tabs-bar'),strip=d.getElementById('tabs'),q=d.getElementById('q'),empty=d.getElementById('empty'),count=d.getElementById('count');
+  strip.setAttribute('role','tablist');
+  panels.forEach(function(p){p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby','t-'+p.dataset.panel);p.tabIndex=-1;});
+  tabs.forEach(function(t){t.setAttribute('role','tab');t.setAttribute('aria-controls','m-'+t.dataset.tab);});
+  function select(id,opts){
+    opts=opts||{};
+    if(q.value){q.value='';search();}
+    tabs.forEach(function(t){var on=t.dataset.tab===id;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;
+      if(on){var l=t.offsetLeft-(strip.clientWidth-t.offsetWidth)/2;strip.scrollTo({left:l,behavior:reduce?'auto':'smooth'});}});
+    panels.forEach(function(p){p.classList.toggle('is-active',p.dataset.panel===id);});
+    if(opts.scroll!==false){
+      var top=d.getElementById('panels').getBoundingClientRect().top+scrollY-bar.offsetHeight-12;
+      if(scrollY>top||opts.force)scrollTo({top:top,behavior:reduce?'auto':'smooth'});
+    }
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(e){e.preventDefault();select(t.dataset.tab);});
+    t.addEventListener('keydown',function(e){
+      var k=e.key,j=k==='ArrowRight'?i+1:k==='ArrowLeft'?i-1:k==='Home'?0:k==='End'?tabs.length-1:null;
+      if(j===null)return;e.preventDefault();j=(j+tabs.length)%tabs.length;tabs[j].focus();select(tabs[j].dataset.tab,{scroll:false});
+    });
+  });
+  var fromHash=location.hash.match(/^#m-([a-z]+)$/);
+  var first=fromHash&&d.getElementById('t-'+fromHash[1])?fromHash[1]:tabs[0].dataset.tab;
+  select(first,{scroll:false});
+  if(fromHash)d.getElementById('panels').scrollIntoView();
+  d.querySelectorAll('[data-jump]').forEach(function(b){
+    b.addEventListener('click',function(){
+      select(b.dataset.jump,{scroll:false});
+      var it=d.getElementById(b.dataset.item);
+      it.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});
+      it.classList.remove('flash');void it.offsetWidth;it.classList.add('flash');
+    });
+  });
+  function search(){
+    var v=q.value.trim().toLowerCase(),words=v.split(/\s+/).filter(Boolean),n=0;
+    menu.classList.toggle('is-searching',!!v);
+    if(!v){count.textContent='';empty.classList.remove('show');return;}
+    panels.forEach(function(p){
+      var pn=0;
+      p.querySelectorAll('.group').forEach(function(g){
+        var gn=0;
+        g.querySelectorAll('.it').forEach(function(it){var ok=words.every(function(w){return it.dataset.q.indexOf(w)>-1});it.classList.toggle('is-hidden',!ok);if(ok)gn++;});
+        g.classList.toggle('is-empty',!gn);pn+=gn;
+      });
+      p.classList.toggle('is-empty',!pn);n+=pn;
+    });
+    count.textContent=n?(n+(n===1?' match':' matches')):'';
+    empty.textContent='Nothing called “'+q.value.trim()+'” on the menu. Try latte, pasta or croffle.';
+    empty.classList.toggle('show',!n);
+  }
+  q.addEventListener('input',search);
+  q.addEventListener('keydown',function(e){if(e.key==='Escape'){q.value='';search();}});
+  function fades(){var m=strip.scrollWidth-strip.clientWidth;strip.classList.toggle('fade-l',strip.scrollLeft>4);strip.classList.toggle('fade-r',m>4&&strip.scrollLeft<m-4);}
+  strip.addEventListener('scroll',fades,{passive:true});addEventListener('resize',fades);fades();
+  if('IntersectionObserver' in window){
+    var sentinel=d.createElement('div');sentinel.style.height='1px';bar.parentNode.insertBefore(sentinel,bar);
+    new IntersectionObserver(function(es){bar.classList.toggle('is-stuck',!es[0].isIntersecting&&es[0].boundingClientRect.top<0);}).observe(sentinel);
+  }
+
+  /* ---------- Motion: below the fold only ---------- */
+  function initMotion(){
+    if(reduce||!window.Motion)return;
+    var M=window.Motion,ease=[0.22,1,0.36,1];
+    d.querySelectorAll('[data-reveal]').forEach(function(el){
+      if(el.getBoundingClientRect().top<innerHeight*.9)return;
+      if(el.dataset.reveal==='arch'){
+        var img=el.querySelector('img');
+        el.style.clipPath='inset(100% 0% 0% 0% round 999px 999px 0px 0px)';img.style.transform='scale(1.14)';
+        M.inView(el,function(){
+          M.animate(el,{clipPath:['inset(100% 0% 0% 0% round 999px 999px 0px 0px)','inset(0% 0% 0% 0% round 999px 999px 0px 0px)']},{duration:1.3,ease:ease}).then(function(){el.style.clipPath='';});
+          M.animate(img,{transform:['scale(1.14)','scale(1)']},{duration:1.8,ease:ease});
+        },{margin:'0px 0px -12% 0px'});
+      }else{
+        el.style.opacity=0;el.style.transform='translateY(26px)';
+        M.inView(el,function(){M.animate(el,{opacity:[0,1],transform:['translateY(26px)','translateY(0px)']},{duration:1,ease:ease});},{margin:'0px 0px -10% 0px'});
+      }
+    });
+    if(innerWidth>720){
+      d.querySelectorAll('[data-parallax]').forEach(function(el){
+        var a=+el.dataset.parallax;
+        M.scroll(M.animate(el,{transform:['translateY('+a+'px)','translateY('+(-a)+'px)']},{ease:'linear'}),{target:el,offset:['start end','end start']});
+      });
+    }
+  }
+  if(d.readyState==='complete')initMotion();else addEventListener('load',initMotion);
+})();
+</script>
+</body>
+</html>
